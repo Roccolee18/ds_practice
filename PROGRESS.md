@@ -82,23 +82,15 @@ SQL
    - 
 - Top N per group
    - 
-      -
-   - 
-   - 
-- Anti-Join
-   - 
-   -  
-   -  
-   -  
-   -  
-   -  
-   - 
+      - 
+   -
+   -
 - Difference between rank functions:
    - RANK(): 
    - DENSE_RANK(): 
    - ROW_NUMBER(): 
 - Sum based on condition:
-- 
+-
 
 <!-- - Filtering for multiple conditions
    - WHERE col IN ('one', 'two', 'three')
@@ -115,15 +107,7 @@ SQL
    - ROW_NUMBER() OVER (PARTITION BY group_col ORDER BY ranked_col) AS rank
    - )
    - SELECT rank FROM rn WHERE rn < N
-- Anti-Join
-   - LEFT JOIN(
-      - SELECT a.customer_id, s.days_past_due
-      - FROM accounts a
-      - JOIN statements s ON a.account_id = s.account_id
-      - WHERE s.days_past_due > 0
-   - ) d ON d.customer_id = c.customer_id
-   - WHERE d.customer_id IS NULL 
-   - Difference between rank functions:
+- Difference between rank functions:
    - RANK(): repeats numbers for ties and skips (e.g. 1,2,2,4)
    - DENSE_RANK(): repeats numbers for ties but DOESNT skip (e.g. 1,2,2,3)
    - ROW_NUMBER(): never repeats, never skips (e.g. 1,2,3,4) 
